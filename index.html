@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>LOTTO VIP</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>LOTTO ANALYSIS VIP</title>
+<style>
+body{
+background:#0d0d0d;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+.container{
+margin:auto;
+width:90%;
+max-width:700px;
+}
+h1{
+color:#ff0000;
+text-shadow:0 0 10px red;
+}
+input{
+padding:6px;
+margin:4px;
+width:80px;
+text-align:center;
+background:#1a1a1a;
+border:1px solid red;
+color:white;
+}
+button{
+padding:10px 20px;
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+button:hover{
+background:#cc0000;
+}
+.box{
+background:#1a1a1a;
+border:1px solid red;
+padding:15px;
+margin-top:20px;
+}
+.login{
+margin-top:100px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="loginPage" class="login">
+<h1>LOTTO VIP LOGIN</h1>
+  <h4>เข้าสู่ระบบก่อนเข้าใช้งานระบบ</h4>
+<input type="password" id="password" placeholder="ใส่รหัสผ่าน">
+<br><br>
+<button onclick="checkLogin()">เข้าสู่ระบบ</button>
+</div>
+
+<div id="mainPage" style="display:none;">
+<h3>ระบบคำนวนหวยไทย หุ้น ฮานอย ลาว</h3>
+
+<div id="inputs"></div>
+
+<button onclick="analyze()">วิเคราะห์ผล</button>
+
+<div class="box" id="result"></div>
+</div>
+
+</div>
+
+<script>
+function checkLogin(){
+let pass=document.getElementById("password").value;
+if(pass==="zg456456"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+}else{
+alert("รหัสไม่ถูกต้อง");
+}
+}
+
+// สร้างช่อง 8 งวด
+let html="";
+for(let i=1;i<=8;i++){
+html+=`งวด ${i} :
+<input id="three${i}" placeholder="3ตัว">
+-
+<input id="two${i}" placeholder="2ตัว"><br>`;
+}
+document.getElementById("inputs").innerHTML=html;
+
+function analyze(){
+let digitScore={};
+let threeSet=[];
+let twoSet=[];
+
+for(let i=1;i<=8;i++){
+let three=document.getElementById("three"+i).value;
+let two=document.getElementById("two"+i).value;
+
+if(three.length==3 && two.length==2){
+
+threeSet.push(three);
+twoSet.push(two);
+
+// น้ำหนักงวดล่าสุดมากกว่า
+let weight=(i==8)?3:(i>=6?2:1);
+
+(three+two).split("").forEach(d=>{
+digitScore[d]=(digitScore[d]||0)+weight;
+});
+}
+}
+
+// เรียงคะแนน
+let sorted=Object.entries(digitScore)
+.sort((a,b)=>b[1]-a[1])
+.map(x=>x[0]);
+
+let win5=sorted.slice(0,5);
+let win4=sorted.slice(0,4);
+
+// จับเลข 3 ตัวบนจากวิน5
+let combo3=[];
+for(let a of win5){
+for(let b of win5){
+for(let c of win5){
+if(a!==b && b!==c && a!==c){
+combo3.push(a+b+c);
+}
+}
+}
+}
+
+// จับเลข 2 ตัวล่างจากวิน5
+let combo2=[];
+for(let a of win5){
+for(let b of win5){
+if(a!==b){
+combo2.push(a+b);
+}
+}
+}
+
+document.getElementById("result").innerHTML=`
+<h2 style="color:red;">สรุปวิเคราะห์</h2>
+<hr style="border:1px solid red;">
+<p><b>วิน5ตัว:</b> ${win5.join(" - ")}</p>
+<p><b>วิน4ตัว:</b> ${win4.join(" - ")}</p>
+<p><b>จับ3ตัวบน:</b><br>${combo3.slice(0,20).join(" , ")}</p>
+<p><b>จับ2ตัวล่าง:</b><br>${combo2.slice(0,20).join(" , ")}</p>
+`;
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
